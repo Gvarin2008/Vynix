@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChronosCSP — Algorithmic Academic Scheduling Platform</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">C</div>
+        <div>
+          <h1>ChronosCSP <span class="badge-tag">Constraint Solver + Swap Engine</span></h1>
+          <p class="subtitle" id="institution-name">Loading institutional model...</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="control-group">
+          <label for="preset-select" class="sr-only">Dataset Preset</label>
+          <select id="preset-select" class="select-input"></select>
+          <button id="btn-load-preset" class="btn btn-secondary" title="Load selected dataset">Load Preset</button>
+        </div>
+
+        <button id="btn-solve" class="btn btn-primary">
+          <span class="btn-icon">⚡</span> Generate Timetable
+        </button>
+
+        <button id="btn-undo" class="btn btn-ghost" disabled title="Undo last schedule change">
+          ↩ Undo <span id="undo-count" class="pill-count">0</span>
+        </button>
+
+        <div class="dropdown-wrap">
+          <button id="btn-export" class="btn btn-ghost" title="Export full JSON state">Export JSON</button>
+          <label class="btn btn-ghost file-btn" title="Import custom institution JSON">
+            Import JSON
+            <input type="file" id="file-import" accept=".json" hidden />
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI & Telemetry Strip -->
+    <section class="kpi-strip" aria-label="Schedule Metrics">
+      <div class="kpi-card" id="kpi-validity-card">
+        <div class="kpi-label">Hard Constraint Audit</div>
+        <div class="kpi-value" id="kpi-validity">—</div>
+        <div class="kpi-sub" id="kpi-validity-sub">Checking invariants...</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Scheduled Workload</div>
+        <div class="kpi-value" id="kpi-sessions">—</div>
+        <div class="kpi-sub" id="kpi-hours">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Student Idle Gaps</div>
+        <div class="kpi-value" id="kpi-gaps">—</div>
+        <div class="kpi-sub" id="kpi-variance">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Quality &amp; Room Util</div>
+        <div class="kpi-value" id="kpi-quality">—</div>
+        <div class="kpi-sub" id="kpi-util">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Solver Telemetry</div>
+        <div class="kpi-value mono" id="kpi-solve-time">—</div>
+        <div class="kpi-sub mono" id="kpi-nodes">—</div>
+      </div>
+    </section>
+
+    <!-- Toast / Banner Area -->
+    <div id="alert-banner" class="alert-banner hidden"></div>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="workspace">
+      <!-- Left Main Stage -->
+      <section class="main-stage">
+        <div class="stage-header">
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="timetable">Timetable Matrix</button>
+            <button class="tab-btn" data-tab="audit">Workload &amp; Audit</button>
+            <button class="tab-btn" data-tab="editor">Resources &amp; Constraints</button>
+          </div>
+
+          <div id="timetable-controls" class="view-controls">
+            <div class="segmented" id="view-mode-group">
+              <button class="seg-btn active" data-view="batch">Batch</button>
+              <button class="seg-btn" data-view="faculty">Faculty</button>
+              <button class="seg-btn" data-view="room">Room</button>
+              <button class="seg-btn" data-view="master">All Batches</button>
+            </div>
+            <select id="entity-filter" class="select-input"></select>
+          </div>
+        </div>
+
+        <!-- Preview Banner when inspecting a swap recommendation -->
+        <div id="preview-banner" class="preview-banner hidden">
+          <div>
+            <strong>Previewing Repair Plan:</strong>
+            <span id="preview-banner-text"></span>
+          </div>
+          <div class="preview-actions">
+            <button id="btn-apply-preview" class="btn btn-success btn-sm">Apply Repair Plan</button>
+            <button id="btn-cancel-preview" class="btn btn-ghost btn-sm">Exit Preview</button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Timetable Grid -->
+        <div id="tab-timetable" class="tab-panel active">
+          <div id="timetable-container" class="timetable-container"></div>
+          <div class="legend-bar">
+            <span class="legend-item"><span class="dot dot-lecture"></span> Lecture</span>
+            <span class="legend-item"><span class="dot dot-lab"></span> 2-Hr Contiguous Lab</span>
+            <span class="legend-item"><span class="dot dot-seminar"></span> Seminar</span>
+            <span class="legend-item"><span class="dot dot-unavail"></span> Unavailable Slot</span>
+            <span class="legend-item"><span class="dot dot-impacted"></span> Impacted / Moving</span>
+            <span class="legend-item"><span class="dot dot-new"></span> Proposed Swap Target</span>
+          </div>
+        </div>
+
+        <!-- Tab 2: Workload & Audit -->
+        <div id="tab-audit" class="tab-panel">
+          <div id="audit-container" class="audit-grid"></div>
+        </div>
+
+        <!-- Tab 3: Resources & Constraints Editor -->
+        <div id="tab-editor" class="tab-panel">
+          <div class="editor-toolbar">
+            <div class="segmented" id="editor-subtabs">
+              <button class="seg-btn active" data-entity="courses">Courses</button>
+              <button class="seg-btn" data-entity="faculty">Faculty</button>
+              <button class="seg-btn" data-entity="rooms">Rooms</button>
+              <button class="seg-btn" data-entity="batches">Batches</button>
+            </div>
+            <button id="btn-add-entity" class="btn btn-primary btn-sm">+ Add Item</button>
+          </div>
+          <div id="editor-list" class="editor-list"></div>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Disruption Simulator & Swap Recommender -->
+      <aside class="disruption-panel">
+        <div class="panel-header">
+          <h2>Ad-Hoc Disruption &amp; Swap Engine</h2>
+          <p>Simulate sudden faculty or room unavailability to compute minimal-disruption slot &amp; room swaps.</p>
+        </div>
+
+        <div class="disruption-form">
+          <label class="field-label">Disruption Type</label>
+          <div class="segmented full" id="disrupt-type-group">
+            <button class="seg-btn active" data-dtype="faculty">Faculty Out</button>
+            <button class="seg-btn" data-dtype="room">Room Offline</button>
+            <button class="seg-btn" data-dtype="session">Move Session</button>
+          </div>
+
+          <div class="field-row">
+            <label for="disrupt-target" class="field-label" id="disrupt-target-label">Select Faculty</label>
+            <select id="disrupt-target" class="select-input full"></select>
+          </div>
+
+          <div id="disrupt-slots-section">
+            <div class="slots-header">
+              <label class="field-label">Unavailable Slots <span id="selected-slots-count" class="muted"></span></label>
+              <button id="btn-clear-slots" class="link-btn" type="button">Clear</button>
+            </div>
+            <div class="quick-days" id="quick-days"></div>
+            <div class="slot-picker-grid" id="slot-picker-grid"></div>
+          </div>
+
+          <button id="btn-compute-swaps" class="btn btn-warning full">
+            Compute Minimal-Disruption Swaps
+          </button>
+        </div>
+
+        <div id="swap-results" class="swap-results">
+          <div class="empty-state">
+            <div class="empty-icon">⇄</div>
+            <p>Select a faculty member or room and mark unavailable slot(s), or click <strong>Disrupt</strong> on any scheduled class card.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modal for Adding/Editing Entities -->
+  <div id="entity-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Edit Item</h3>
+        <button id="btn-close-modal" class="btn-icon-close" aria-label="Close">×</button>
+      </div>
+      <form id="entity-form" class="modal-body"></form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

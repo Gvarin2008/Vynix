@@ -3,7 +3,7 @@ from __future__ import annotations
 import heapq
 import time
 from typing import Any, Dict, List, Optional, Set, Tuple
-from .models import Institution, SessionAssignment, verify_schedule
+from models import Institution, SessionAssignment, verify_schedule
 Placement = Tuple[int, int, str]  # (day, start_slot, room_id)
 def _static_domain(inst: Institution, a: SessionAssignment) -> List[Placement]:
     """All (day, start_slot, room_id) satisfying static unary constraints for session `a`."""
