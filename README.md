@@ -1,1 +1,1 @@
-# Hackathon_JEE_Vynix
+# Hackathon_Vynix
