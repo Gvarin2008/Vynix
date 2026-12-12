@@ -50,7 +50,7 @@ h2{font-size:26px;margin-bottom:4px}.sub{color:var(--mut);margin:0 0 16px}
 table{border-collapse:separate;border-spacing:0;width:100%}
 th,td{padding:8px 10px;text-align:left;font-size:14px;border-bottom:1px solid var(--ln)}
 th{color:var(--mut);font-weight:700}
-.sc{max-height:320px;overflow:auto}
+.sc{max-height:320px;overflow:auto}td select{padding:5px 8px;max-width:140px}
 .x{border:0;background:#ffc8dd;border-radius:50%;width:24px;height:24px;cursor:pointer;color:#2d2a45;transition:.2s}.x:hover{transform:rotate(90deg)}
 input,select{font:600 14px Nunito,sans-serif;padding:9px 12px;border-radius:12px;border:1.5px solid var(--ln);background:var(--card);color:var(--tx);min-width:0;transition:border .2s,box-shadow .2s}
 input:focus,select:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 4px #cdb8ff55}
@@ -88,8 +88,8 @@ input:focus,select:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 4px #c
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i>
-<header><div class="logo">🪺 ChronoNest</div>
-<nav><button data-go="home" class="on">Home</button><button data-go="data">Data ingestion</button><button data-go="tt">Timetable grid</button><button data-go="cf">Conflict & swap</button></nav></header>
+<header><div class="logo"> ChronoNest</div>
+<nav><button data-go="home" class="on">Home</button><button data-go="data">Data ingestion</button><button data-go="fa">Faculty</button><button data-go="tt">Timetable grid</button><button data-go="cf">Conflict & swap</button></nav></header>
 <main>
 <section id="home" class="pn on">
 <div class="hero"><h1>Timetables that <span>never clash</span></h1>
@@ -105,13 +105,17 @@ input:focus,select:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 4px #c
 <section id="data" class="pn">
 <h2>Institutional data ingestion</h2><p class="sub">Sample college data is loaded. Edit it, add rows, or upload a CSV.</p>
 <div class="two"><div class="card"><h3>Subjects</h3>
-<div class="fm"><input id="fc" placeholder="Code"><input id="fb" placeholder="Batch"><input id="ff" placeholder="Faculty"><input id="fh" type="number" min="1" max="10" value="3" style="max-width:70px"><select id="ft"><option>lecture</option><option>lab</option></select><input id="fs" type="number" placeholder="Strength" style="max-width:100px"><button class="btn s" id="as">Add</button></div>
+<div class="fm"><input id="fc" placeholder="Code"><input id="fb" placeholder="Batch"><select id="ff"></select><input id="fh" type="number" min="1" max="10" value="3" style="max-width:70px"><select id="ft"><option>lecture</option><option>lab</option></select><input id="fs" type="number" placeholder="Strength" style="max-width:100px"><button class="btn s" id="as">Add</button></div>
 <div class="fm"><label class="btn t" style="padding:9px 16px">Upload CSV<input id="csv" type="file" accept=".csv" hidden></label><span class="sub" style="margin:auto 0">Columns: code, batch, faculty, hours, type, strength</span></div>
 <div class="sc"><table><thead><tr><th>Code</th><th>Batch</th><th>Faculty</th><th>Hrs</th><th>Type</th><th></th></tr></thead><tbody id="sb"></tbody></table></div></div>
 <div class="card"><h3>Rooms</h3><div class="chips" id="rc"></div>
 <div class="fm"><input id="rn" placeholder="Room"><input id="rp" type="number" placeholder="Seats"><select id="rt"><option>classroom</option><option>lab</option></select><button class="btn s" id="ar">Add</button></div>
-<h3 style="margin-top:14px">Batch strength</h3><div class="chips" id="bc"></div>
+<p class="sub" style="margin-top:14px">Teachers are managed in the Faculty tab.</p><h3 style="margin-top:14px">Batch strength</h3><div class="chips" id="bc"></div>
 <h3 style="margin-top:14px">Constraint-satisfaction generator</h3><p class="sub" style="margin:4px 0 0">Builds a clash-free week from the data above.</p><div class="row" style="justify-content:flex-start"><button class="btn" id="go2">Generate timetable</button></div></div></div></section>
+
+<section id="fa" class="pn"><h2>Faculty roster</h2><p class="sub">Add teachers who join the college and remove teachers who leave. Changes apply everywhere in the app.</p>
+<div class="card"><div class="fm"><input id="fn" placeholder="New teacher name"><button class="btn" id="af">Join college</button></div></div>
+<div id="fl" class="feat"></div></section>
 
 <section id="tt" class="pn">
 <h2>Interactive multi-view timetable grid</h2><p class="sub">Drag a class onto a new slot, or tap a class then tap a slot. Invalid moves bounce back with the reason.</p>
@@ -130,7 +134,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const D=['Mon','Tue','Wed','Thu','Fri'],T=['9:00','10:00','11:15','12:15','2:00','3:00'],S=6;
 const P=['#cdb8ff','#b8f0d8','#ffd3c2','#ffc8dd','#bde0fe','#fff1b8','#d6f5a8','#f9c6f0'];
 const col=c=>P[[...c].reduce((a,x)=>a+x.charCodeAt(0),0)%P.length];
-const st={subs:[],rooms:[],str:{},blk:new Set(),tt:[]};let sel=null;
+const st={subs:[],rooms:[],str:{},blk:new Set(),tt:[],fac:[]};let sel=null,pend=null;
 const SAMPLE=`DSA,CSE-A,Dr. Rao,3,lecture,60
 DBMS,CSE-A,Prof. Iyer,3,lecture
 OS,CSE-A,Dr. Kulkarni,3,lecture
@@ -146,11 +150,11 @@ AI,AIML-A,Dr. Desai,3,lecture
 Maths,AIML-A,Prof. Nair,3,lecture
 Python,AIML-A,Dr. Desai,3,lecture
 Python Lab,AIML-A,Dr. Desai,2,lab`;
-function addSub(c,b,f,h,t,n){st.subs.push({code:c,batch:b,fac:f,h:h||1,type:/lab/i.test(t)?'lab':'lecture'});if(n)st.str[b]=n;else if(!st.str[b])st.str[b]=50}
+function addSub(c,b,f,h,t,n){if(!st.fac.includes(f))st.fac.push(f);st.subs.push({code:c,batch:b,fac:f,h:h||1,type:/lab/i.test(t)?'lab':'lecture'});if(n)st.str[b]=n;else if(!st.str[b])st.str[b]=50}
 function parse(x){x.trim().split(/\r?\n/).forEach(l=>{const f=l.split(',').map(v=>v.trim());if(f.length<4||/^code$/i.test(f[0]))return;addSub(f[0],f[1],f[2],+f[3],f[4]||'',+f[5])})}
 parse(SAMPLE);st.rooms=[['R101',60,'classroom'],['R102',60,'classroom'],['R103',50,'classroom'],['LAB-1',60,'lab'],['LAB-2',60,'lab']].map(([n,c,t])=>({n,c,t}));
 function toast(m,k){const t=$('#toast');t.textContent=m;t.className='show '+(k||'');clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='',3200)}
-function go(id){$$('.pn').forEach(p=>p.classList.toggle('on',p.id===id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));scrollTo(0,0);if(id==='data')rData();if(id==='tt')fillF(),rGrid();if(id==='cf')fillC(),rCon()}
+function go(id){$$('.pn').forEach(p=>p.classList.toggle('on',p.id===id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));scrollTo(0,0);if(id==='data')rData();if(id==='fa')rFac();if(id==='tt')fillF(),rGrid();if(id==='cf')fillC(),rCon()}
 const opt=a=>a.map(x=>`<option>${esc(x)}</option>`).join('');
 const uniq=k=>[...new Set(st.subs.map(s=>s[k]))];
 function chk(e,d,s,r,ig){const rm=st.rooms.find(x=>x.n===r);
@@ -181,8 +185,8 @@ function build(){if(!st.subs.length)return toast('Add at least one subject first
  if(gen()){toast(`Done. ${st.tt.length} classes placed with zero clashes`,'good');go('tt')}else toast('No valid schedule found. Add rooms or free up faculty time','err')}
 function cnt(el,v,suf=''){let n=0;const i=setInterval(()=>{n+=Math.max(1,Math.ceil((v-n)/6));if(n>=v){n=v;clearInterval(i)}el.textContent=n+suf},30)}
 const bad=()=>st.tt.filter(o=>chk(o,o.d,o.s,o.room,o.id));
-function stats(){cnt($('#n1'),st.tt.length);cnt($('#n2'),bad().length);const u=st.tt.reduce((a,o)=>a+o.len,0);cnt($('#n3'),Math.round(100*u/(st.rooms.length*5*S))||0,'%');cnt($('#n4'),uniq('fac').length)}
-function fillF(){const k=$('#view').value,l=k==='batch'?uniq('batch'):k==='fac'?uniq('fac'):st.rooms.map(r=>r.n),p=$('#flt').value;$('#flt').innerHTML=opt(l);if(l.includes(p))$('#flt').value=p}
+function stats(){cnt($('#n1'),st.tt.length);cnt($('#n2'),bad().length);const u=st.tt.reduce((a,o)=>a+o.len,0);cnt($('#n3'),Math.round(100*u/(st.rooms.length*5*S))||0,'%');cnt($('#n4'),st.fac.length)}
+function fillF(){const k=$('#view').value,l=k==='batch'?uniq('batch'):k==='fac'?st.fac:st.rooms.map(r=>r.n),p=$('#flt').value;$('#flt').innerHTML=opt(l);if(l.includes(p))$('#flt').value=p}
 function rGrid(){const k=$('#view').value,f=$('#flt').value;
  let h='<thead><tr><th style="width:74px"></th>'+D.map(d=>`<th>${d}</th>`).join('')+'</tr></thead><tbody>';
  for(let s=0;s<S;s++){h+=`<tr><td class="tm">${T[s]}</td>`;
@@ -194,10 +198,12 @@ function rGrid(){const k=$('#view').value,f=$('#flt').value;
 function move(id,d,s,cell){const e=st.tt.find(o=>o.id===id);if(!e)return;const w=chk(e,d,s,e.room,e.id);
  if(w){cell&&cell.classList.add('no');setTimeout(()=>cell&&cell.classList.remove('no'),950);toast(w,'err')}
  else{e.d=d;e.s=s;toast(`Moved ${e.sub} to ${D[d]} ${T[s]}`,'good')}sel=null;rGrid()}
-function rData(){$('#sb').innerHTML=st.subs.map((s,i)=>`<tr><td><span class="pill" style="background:${col(s.code)}">${esc(s.code)}</span></td><td>${esc(s.batch)}</td><td>${esc(s.fac)}</td><td>${s.h}</td><td>${s.type}</td><td><button class="x" data-rs="${i}">×</button></td></tr>`).join('');
+function rFac(){$('#fl').innerHTML=st.fac.length?st.fac.map((f,i)=>{const mine=st.subs.filter(s=>s.fac===f),n=mine.length,o=st.fac.filter(x=>x!==f);return `<div class="card"><div class="ic" style="background:${col(f)}">🧑‍🏫</div><h3>${esc(f)}</h3><p>${n} subject${n==1?'':'s'}: ${esc(mine.map(s=>s.code+' ('+s.batch+')').join(', ')||'none yet')}</p>`+(n?`<p><select data-ho="${i}"><option value="">Delete their subjects too</option>${o.map(x=>`<option value="${esc(x)}">Hand over to ${esc(x)}</option>`).join('')}</select><br><small>Choose what happens to their subjects</small></p>`:'')+`<button class="btn t" data-rf="${i}">Remove from college</button></div>`}).join(''):'<div class="card ok" style="color:var(--mut)">No teachers yet. Add the first one above.</div>'}
+function rData(){$('#sb').innerHTML=st.subs.map((s,i)=>`<tr><td><span class="pill" style="background:${col(s.code)}">${esc(s.code)}</span></td><td>${esc(s.batch)}</td><td><select data-sf="${i}">${st.fac.map(f=>`<option${f===s.fac?' selected':''}>${esc(f)}</option>`).join('')}</select></td><td>${s.h}</td><td>${s.type}</td><td><button class="x" data-rs="${i}">×</button></td></tr>`).join('');
  $('#rc').innerHTML=st.rooms.map((r,i)=>`<span class="chip ${r.t==='lab'?'lab':''}">${esc(r.n)} · ${r.c}<button class="x" data-rr="${i}">×</button></span>`).join('');
+ const cur=$('#ff').value;$('#ff').innerHTML=opt(st.fac);if(st.fac.includes(cur))$('#ff').value=cur;
  $('#bc').innerHTML=Object.entries(st.str).map(([b,n])=>`<span class="chip" style="background:#ffd3c2;padding-right:12px">${esc(b)}: ${n}</span>`).join('')}
-function fillC(){const f=$('#ck').value==='Faculty';$('#ct').innerHTML=opt(f?uniq('fac'):st.rooms.map(r=>r.n));$('#cd').innerHTML=D.map((d,i)=>`<option value="${i}">${d}</option>`).join('');$('#cs').innerHTML='<option value="all">All day</option>'+T.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}
+function fillC(){const f=$('#ck').value==='Faculty';$('#ct').innerHTML=opt(f?st.fac:st.rooms.map(r=>r.n));$('#cd').innerHTML=D.map((d,i)=>`<option value="${i}">${d}</option>`).join('');$('#cs').innerHTML='<option value="all">All day</option>'+T.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}
 function opts(e){const r=[];for(let d=0;d<5;d++)for(let s=0;s<S;s++)for(const m of st.rooms)if(!chk(e,d,s,m.n,e.id)&&!(d===e.d&&s===e.s&&m.n===e.room))r.push({d,s,room:m.n,cost:Math.abs(d-e.d)*3+Math.abs(s-e.s)+(m.n!==e.room?1:0)});return r.sort((a,b)=>a.cost-b.cost).slice(0,3)}
 function rCon(){$('#nb').textContent=`${st.blk.size} active disruption slot${st.blk.size==1?'':'s'}`;
  if(!st.tt.length){$('#aff').innerHTML='<div class="card ok" style="color:var(--mut)">Generate a timetable first, then mark a disruption here.</div>';return}
@@ -206,6 +212,9 @@ function rCon(){$('#nb').textContent=`${st.blk.size} active disruption slot${st.
   (o.length?o.map((x,i)=>`<div class="opt"><span><b>${i?'Option '+(i+1):'Best fix'}:</b> ${D[x.d]} ${T[x.s]} in ${esc(x.room)}<br><small>Disruption score ${x.cost} · only this class moves · 0 other classes affected</small></span><button class="btn g" data-ap="${e.id}|${x.d}|${x.s}|${esc(x.room)}">Apply</button></div>`).join(''):'<div class="opt" style="background:#ffc8dd55;border-color:#ffc8dd">No free slot fits this class. Add a room or free up faculty time.</div>')+'</div>'}).join('')}
 document.addEventListener('click',e=>{const t=e.target,g=t.closest('[data-go]');
  if(g)return go(g.dataset.go);
+ if(t.dataset.rf!==undefined){const i=+t.dataset.rf,f=st.fac[i],h=document.querySelector(`[data-ho="${i}"]`),to=h?h.value:'';
+  if(to){st.subs.forEach(s=>{if(s.fac===f)s.fac=to});st.tt.forEach(o=>{if(o.fac===f)o.fac=to})}else{st.subs=st.subs.filter(s=>s.fac!==f);st.tt=st.tt.filter(o=>o.fac!==f)}
+  [...st.blk].forEach(k=>{if(k.startsWith('f|'+f+'|'))st.blk.delete(k)});st.fac.splice(i,1);toast(`${f} has left the college`+(to?`. Their subjects now go to ${to}`:''),'good');return rFac()}
  if(t.dataset.rs!==undefined){st.subs.splice(+t.dataset.rs,1);return rData()}
  if(t.dataset.rr!==undefined){st.rooms.splice(+t.dataset.rr,1);return rData()}
  if(t.dataset.ap){const[i,d,s,r]=t.dataset.ap.split('|'),o=st.tt.find(x=>x.id==+i);o.d=+d;o.s=+s;o.room=r;toast('Fix applied. Class moved','good');return rCon()}
@@ -218,9 +227,12 @@ gr.addEventListener('drop',e=>{e.preventDefault();$$('.ov').forEach(x=>x.classLi
 gr.addEventListener('dragleave',e=>{if(e.target.matches&&e.target.matches('td'))e.target.classList.remove('ov')});
 $('#go1').onclick=$('#go2').onclick=$('#rg').onclick=build;
 $('#view').onchange=()=>{fillF();rGrid()};$('#flt').onchange=rGrid;
-$('#as').onclick=()=>{const c=$('#fc').value.trim(),b=$('#fb').value.trim(),f=$('#ff').value.trim();if(!c||!b||!f)return toast('Fill code, batch and faculty','err');addSub(c,b,f,+$('#fh').value,$('#ft').value,+$('#fs').value);['fc','fb','ff','fs'].forEach(i=>$('#'+i).value='');rData();toast('Subject added','good')};
+$('#as').onclick=()=>{const c=$('#fc').value.trim(),b=$('#fb').value.trim(),f=$('#ff').value.trim();if(!c||!b||!f)return toast('Fill code, batch and faculty','err');addSub(c,b,f,+$('#fh').value,$('#ft').value,+$('#fs').value);['fc','fb','fs'].forEach(i=>$('#'+i).value='');rData();toast('Subject added','good')};
 $('#ar').onclick=()=>{const n=$('#rn').value.trim(),c=+$('#rp').value;if(!n||!c)return toast('Enter room name and seats','err');st.rooms.push({n,c,t:$('#rt').value});$('#rn').value=$('#rp').value='';rData()};
 $('#csv').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(x=>{const n=st.subs.length;parse(x);rData();toast(`Loaded ${st.subs.length-n} subjects from CSV`,'good')})};
+$('#af').onclick=()=>{const n=$('#fn').value.trim();if(!n)return toast('Enter a teacher name','err');if(st.fac.some(f=>f.toLowerCase()===n.toLowerCase()))return toast('That teacher already exists','err');st.fac.push(n);$('#fn').value='';rFac();toast(n+' joined the college. Assign subjects in the Data ingestion tab','good')};
+$('#fn').onkeydown=e=>{if(e.key==='Enter')$('#af').click()};
+document.addEventListener('change',e=>{const i=e.target.dataset.sf;if(i===undefined)return;const s=st.subs[+i],f=e.target.value;st.tt.forEach(o=>{if(o.sub===s.code&&o.batch===s.batch)o.fac=f});s.fac=f;rData();toast(`${s.code} (${s.batch}) now taught by ${f}`+(st.tt.length?'. Regenerate or check the grid for clashes':''),'good')});
 $('#ck').onchange=fillC;
 $('#mk').onclick=()=>{const k=$('#ck').value==='Faculty'?'f':'r',t=$('#ct').value,d=+$('#cd').value,s=$('#cs').value;(s==='all'?[...Array(S).keys()]:[+s]).forEach(q=>st.blk.add(`${k}|${t}|${d}|${q}`));rCon();const n=bad().length;toast(n?`${n} class${n>1?'es':''} affected. Pick a fix below`:'Marked. No scheduled class is affected',n?'err':'good')};
 $('#cl').onclick=()=>{st.blk.clear();rCon();toast('All disruptions cleared','good')};
