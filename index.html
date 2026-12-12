@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>Orbit — Academic scheduling</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Orbit home">
+          <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+          <span>orbit<span class="brand-dot">.</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <div class="workspace-switcher">
+          <span class="workspace-icon">N</span>
+          <span class="workspace-copy"><strong>Northstar University</strong><small>Academic office</small></span>
+          <span class="chevron">⌄</span>
+        </div>
+        <div class="nav-label">SCHEDULING</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+          <button class="nav-item" data-view="timetable"><span class="nav-icon">▦</span>Timetable<span class="nav-badge">4</span></button>
+          <button class="nav-item" data-view="courses"><span class="nav-icon">▤</span>Courses &amp; batches</button>
+          <button class="nav-item" data-view="faculty"><span class="nav-icon">♙</span>Faculty</button>
+          <button class="nav-item" data-view="rooms"><span class="nav-icon">⌂</span>Rooms</button>
+        </nav>
+        <div class="nav-label tools-label">TOOLS</div>
+        <nav class="main-nav" aria-label="Tools">
+          <button class="nav-item" data-view="disruptions"><span class="nav-icon">↔</span>Disruption planner<span class="nav-alert"></span></button>
+          <button class="nav-item" data-view="constraints"><span class="nav-icon">☷</span>Constraints</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span class="help-icon">✳</span>
+            <strong>Need a hand?</strong>
+            <p>Learn how Orbit builds better schedules.</p>
+            <button id="help-button">Explore the guide <span>↗</span></button>
+          </div>
+          <button class="profile-button">
+            <span class="avatar">AM</span>
+            <span class="profile-copy"><strong>Alex Morgan</strong><small>Administrator</small></span>
+            <span class="chevron">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Academic office</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="term-pill"><span class="term-dot"></span>Fall semester 2025</span>
+            <button class="icon-button notification-button" aria-label="Notifications">♧<i></i></button>
+            <span class="avatar top-avatar">AM</span>
+          </div>
+        </header>
+
+        <section class="page-content">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>MONDAY, AUGUST 18, 2025</div>
+              <h1 id="page-title">Good morning, Alex <span class="wave">✳</span></h1>
+              <p class="page-subtitle" id="page-subtitle">Here’s what’s happening across your academic schedule.</p>
+            </div>
+            <div class="heading-actions">
+              <button class="button button-secondary" id="export-button"><span class="button-icon">↧</span>Export</button>
+              <button class="button button-primary" id="generate-button"><span class="sparkle">✳</span> Generate schedule</button>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">SCHEDULED CLASSES</span><span class="metric-icon purple">▦</span></div>
+              <div class="metric-value" id="metric-classes">—</div>
+              <div class="metric-foot"><span class="trend-up">↑ 12%</span><span>vs. last semester</span></div>
+              <div class="sparkline purple-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">ACTIVE BATCHES</span><span class="metric-icon blue">♙</span></div>
+              <div class="metric-value" id="metric-batches">—</div>
+              <div class="metric-foot"><span>Across 3 departments</span></div>
+              <div class="sparkline blue-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">FACULTY UTILIZATION</span><span class="metric-icon green">◷</span></div>
+              <div class="metric-value">78<span class="metric-unit">%</span></div>
+              <div class="metric-foot"><span class="trend-up">Healthy</span><span>· 14 faculty members</span></div>
+              <div class="progress-track"><span style="width: 78%"></span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">CONFLICTS DETECTED</span><span class="metric-icon amber">✓</span></div>
+              <div class="metric-value"><span id="metric-conflicts">0</span><span class="metric-unit"> / 0</span></div>
+              <div class="metric-foot"><span class="status-good"><span></span>All constraints satisfied</span></div>
+              <div class="constraint-track"><span></span></div>
+            </article>
+          </div>
+
+          <section class="schedule-panel" id="schedule-panel">
+            <div class="panel-heading">
+              <div>
+                <div class="panel-title-row"><h2>Weekly timetable</h2><span class="live-pill"><i></i> Live schedule</span></div>
+                <p id="schedule-description">A clear view of classes across all batches this week.</p>
+              </div>
+              <div class="schedule-controls">
+                <label class="select-wrap"><span class="sr-only">Select batch</span><select id="batch-filter"><option value="all">All batches</option></select><span class="select-chevron">⌄</span></label>
+                <button class="icon-button view-toggle active" id="grid-view-button" title="Grid view" aria-label="Grid view">▦</button>
+                <button class="icon-button view-toggle" id="list-view-button" title="List view" aria-label="List view">☷</button>
+                <button class="icon-button more-button" id="schedule-menu" aria-label="More schedule options">···</button>
+              </div>
+            </div>
+            <div class="schedule-meta"><span><i class="legend-dot indigo"></i>Computer science</span><span><i class="legend-dot teal"></i>Business</span><span><i class="legend-dot coral"></i>Engineering</span><span><i class="legend-dot gold"></i>Mathematics</span><span class="meta-spacer"></span><span class="updated-label"><span class="updated-dot"></span>Updated just now</span></div>
+            <div class="timetable-wrap" id="timetable-wrap"><div id="timetable"></div></div>
+            <div class="schedule-footer">
+              <span><span class="footer-check">✓</span> <strong id="footer-conflict-count">0 conflicts</strong> across all batches</span>
+              <button class="text-button" id="view-constraints-button">View constraint report <span>→</span></button>
+            </div>
+          </section>
+
+          <div class="bottom-grid">
+            <section class="insight-panel">
+              <div class="section-heading"><div><h2>Schedule insights</h2><p>Make the most of your resources.</p></div><button class="icon-button" aria-label="More insights">···</button></div>
+              <div class="insight-content">
+                <div class="insight-illustration"><div class="insight-orbit orbit-one"></div><div class="insight-orbit orbit-two"></div><div class="insight-center">✳</div><span class="orbit-dot dot-one"></span><span class="orbit-dot dot-two"></span><span class="orbit-dot dot-three"></span></div>
+                <div class="insight-copy"><span class="insight-kicker">ROOM OPTIMIZATION</span><strong>Room capacity is looking good</strong><p>Your classes are matched to rooms with the right capacity and equipment.</p><button class="text-button" id="room-insight-button">See room utilization <span>→</span></button></div>
+              </div>
+            </section>
+            <section class="activity-panel">
+              <div class="section-heading"><div><h2>Recent activity</h2><p>What’s changed in your workspace.</p></div><button class="text-button" id="activity-view-all">View all <span>→</span></button></div>
+              <div class="activity-list" id="activity-list">
+                <div class="activity-item"><span class="activity-avatar purple-bg">✳</span><div><strong>Schedule generated</strong><p>All hard constraints satisfied.</p></div><time>Just now</time></div>
+                <div class="activity-item"><span class="activity-avatar blue-bg">AM</span><div><strong>Welcome to Orbit</strong><p>Your workspace is ready to go.</p></div><time>Today</time></div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="disruption-modal" aria-hidden="true">
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" id="close-modal" aria-label="Close">×</button>
+        <div class="modal-eyebrow"><span class="modal-sparkle">✳</span> SMART RESCHEDULING</div>
+        <h2 id="modal-title">Handle a disruption</h2>
+        <p class="modal-intro">Tell us what changed. Orbit will find the smallest possible adjustment without breaking any constraints.</p>
+        <form id="disruption-form">
+          <label class="field-label" for="disruption-class">Affected class</label>
+          <select class="form-select" id="disruption-class" required></select>
+          <label class="field-label" for="disruption-type">What’s unavailable?</label>
+          <select class="form-select" id="disruption-type"><option value="faculty">Faculty member</option><option value="room">Room</option></select>
+          <button class="button button-primary modal-submit" id="find-recommendations" type="submit"><span class="sparkle">✳</span> Find best alternatives</button>
+        </form>
+        <div class="recommendations" id="recommendations" aria-live="polite"></div>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
