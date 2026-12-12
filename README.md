@@ -1,4 +1,4 @@
-# 🪺 ChronoNest: Automated Academic Timetable & Room Conflict Resolution Engine
+# ChronoNest: Automated Academic Timetable & Room Conflict Resolution Engine
 
 **HackIgnite 1.0 · Problem Statement PS03** (Web Application · Advanced · Constraint Solving & Institutional Operations)
 
