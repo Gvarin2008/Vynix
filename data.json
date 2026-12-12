@@ -1,0 +1,588 @@
+{
+  "subs": [
+    {
+      "code": "DSA",
+      "batch": "CSE-A",
+      "fac": "Dr. Rao",
+      "h": 3,
+      "type": "lecture"
+    },
+    {
+      "code": "DBMS",
+      "batch": "CSE-A",
+      "fac": "Prof. Iyer",
+      "h": 3,
+      "type": "lecture"
+    },
+    {
+      "code": "OS",
+      "batch": "CSE-A",
+      "fac": "Dr. Kulkarni",
+      "h": 3,
+      "type": "lecture"
+    },
+    {
+      "code": "Maths",
+      "batch": "CSE-A",
+      "fac": "Prof. Nair",
+      "h": 3,
+      "type": "lecture"
+    },
+    {
+      "code": "DSA Lab",
+      "batch": "CSE-A",
+      "fac": "Dr. Rao",
+      "h": 2,
+      "type": "lab"
+    },
+    {
+      "code": "DSA",
+      "batch": "CSE-B",
+      "fac": "Dr. Rao",
+      "h": 3,
+      "type": "lecture"
+    },
+    {
+      "code": "DBMS",
+      "batch": "CSE-B",
+      "fac": "Prof. Iyer",
+      "h": 3,
+      "type": "lecture"
+    },
+    {
+      "code": "OS",
+      "batch": "CSE-B",
+      "fac": "Dr. Kulkarni",
+      "h": 3,
+      "type": "lecture"
+    },
+    {
+      "code": "Maths",
+      "batch": "CSE-B",
+      "fac": "Prof. Nair",
+      "h": 3,
+      "type": "lecture"
+    },
+    {
+      "code": "DBMS Lab",
+      "batch": "CSE-B",
+      "fac": "Prof. Iyer",
+      "h": 2,
+      "type": "lab"
+    },
+    {
+      "code": "ML",
+      "batch": "AIML-A",
+      "fac": "Dr. Patil",
+      "h": 3,
+      "type": "lecture"
+    },
+    {
+      "code": "AI",
+      "batch": "AIML-A",
+      "fac": "Dr. Desai",
+      "h": 3,
+      "type": "lecture"
+    },
+    {
+      "code": "Maths",
+      "batch": "AIML-A",
+      "fac": "Prof. Nair",
+      "h": 3,
+      "type": "lecture"
+    },
+    {
+      "code": "Python",
+      "batch": "AIML-A",
+      "fac": "Dr. Desai",
+      "h": 3,
+      "type": "lecture"
+    },
+    {
+      "code": "Python Lab",
+      "batch": "AIML-A",
+      "fac": "Dr. Desai",
+      "h": 2,
+      "type": "lab"
+    }
+  ],
+  "rooms": [
+    {
+      "n": "R101",
+      "c": 60,
+      "t": "classroom"
+    },
+    {
+      "n": "R102",
+      "c": 60,
+      "t": "classroom"
+    },
+    {
+      "n": "R103",
+      "c": 50,
+      "t": "classroom"
+    },
+    {
+      "n": "LAB-1",
+      "c": 60,
+      "t": "lab"
+    },
+    {
+      "n": "LAB-2",
+      "c": 60,
+      "t": "lab"
+    }
+  ],
+  "str": {
+    "CSE-A": 60,
+    "CSE-B": 55,
+    "AIML-A": 50
+  },
+  "fac": [
+    "Dr. Rao",
+    "Prof. Iyer",
+    "Dr. Kulkarni",
+    "Prof. Nair",
+    "Dr. Patil",
+    "Dr. Desai"
+  ],
+  "blk": [
+    "f|Dr. Rao|0|0",
+    "f|Dr. Rao|0|1",
+    "f|Dr. Rao|0|2",
+    "f|Dr. Rao|0|3",
+    "f|Dr. Rao|0|4",
+    "f|Dr. Rao|0|5"
+  ],
+  "tt": [
+    {
+      "id": 12,
+      "sub": "DSA Lab",
+      "batch": "CSE-A",
+      "fac": "Dr. Rao",
+      "type": "lab",
+      "len": 2,
+      "d": 3,
+      "s": 1,
+      "room": "LAB-2"
+    },
+    {
+      "id": 38,
+      "sub": "Python Lab",
+      "batch": "AIML-A",
+      "fac": "Dr. Desai",
+      "type": "lab",
+      "len": 2,
+      "d": 4,
+      "s": 0,
+      "room": "LAB-1"
+    },
+    {
+      "id": 25,
+      "sub": "DBMS Lab",
+      "batch": "CSE-B",
+      "fac": "Prof. Iyer",
+      "type": "lab",
+      "len": 2,
+      "d": 2,
+      "s": 4,
+      "room": "LAB-2"
+    },
+    {
+      "id": 35,
+      "sub": "Python",
+      "batch": "AIML-A",
+      "fac": "Dr. Desai",
+      "type": "lecture",
+      "len": 1,
+      "d": 2,
+      "s": 3,
+      "room": "R101"
+    },
+    {
+      "id": 5,
+      "sub": "DBMS",
+      "batch": "CSE-A",
+      "fac": "Prof. Iyer",
+      "type": "lecture",
+      "len": 1,
+      "d": 4,
+      "s": 4,
+      "room": "R102"
+    },
+    {
+      "id": 6,
+      "sub": "OS",
+      "batch": "CSE-A",
+      "fac": "Dr. Kulkarni",
+      "type": "lecture",
+      "len": 1,
+      "d": 4,
+      "s": 2,
+      "room": "R101"
+    },
+    {
+      "id": 3,
+      "sub": "DBMS",
+      "batch": "CSE-A",
+      "fac": "Prof. Iyer",
+      "type": "lecture",
+      "len": 1,
+      "d": 3,
+      "s": 0,
+      "room": "R102"
+    },
+    {
+      "id": 31,
+      "sub": "AI",
+      "batch": "AIML-A",
+      "fac": "Dr. Desai",
+      "type": "lecture",
+      "len": 1,
+      "d": 4,
+      "s": 3,
+      "room": "R102"
+    },
+    {
+      "id": 28,
+      "sub": "ML",
+      "batch": "AIML-A",
+      "fac": "Dr. Patil",
+      "type": "lecture",
+      "len": 1,
+      "d": 4,
+      "s": 5,
+      "room": "R103"
+    },
+    {
+      "id": 11,
+      "sub": "Maths",
+      "batch": "CSE-A",
+      "fac": "Prof. Nair",
+      "type": "lecture",
+      "len": 1,
+      "d": 1,
+      "s": 0,
+      "room": "R102"
+    },
+    {
+      "id": 20,
+      "sub": "OS",
+      "batch": "CSE-B",
+      "fac": "Dr. Kulkarni",
+      "type": "lecture",
+      "len": 1,
+      "d": 2,
+      "s": 0,
+      "room": "R101"
+    },
+    {
+      "id": 23,
+      "sub": "Maths",
+      "batch": "CSE-B",
+      "fac": "Prof. Nair",
+      "type": "lecture",
+      "len": 1,
+      "d": 0,
+      "s": 5,
+      "room": "R101"
+    },
+    {
+      "id": 17,
+      "sub": "DBMS",
+      "batch": "CSE-B",
+      "fac": "Prof. Iyer",
+      "type": "lecture",
+      "len": 1,
+      "d": 2,
+      "s": 2,
+      "room": "R102"
+    },
+    {
+      "id": 30,
+      "sub": "AI",
+      "batch": "AIML-A",
+      "fac": "Dr. Desai",
+      "type": "lecture",
+      "len": 1,
+      "d": 0,
+      "s": 1,
+      "room": "R102"
+    },
+    {
+      "id": 4,
+      "sub": "DBMS",
+      "batch": "CSE-A",
+      "fac": "Prof. Iyer",
+      "type": "lecture",
+      "len": 1,
+      "d": 1,
+      "s": 2,
+      "room": "R102"
+    },
+    {
+      "id": 15,
+      "sub": "DSA",
+      "batch": "CSE-B",
+      "fac": "Dr. Rao",
+      "type": "lecture",
+      "len": 1,
+      "d": 3,
+      "s": 4,
+      "room": "R101"
+    },
+    {
+      "id": 1,
+      "sub": "DSA",
+      "batch": "CSE-A",
+      "fac": "Dr. Rao",
+      "type": "lecture",
+      "len": 1,
+      "d": 0,
+      "s": 0,
+      "room": "R101"
+    },
+    {
+      "id": 21,
+      "sub": "OS",
+      "batch": "CSE-B",
+      "fac": "Dr. Kulkarni",
+      "type": "lecture",
+      "len": 1,
+      "d": 3,
+      "s": 2,
+      "room": "R101"
+    },
+    {
+      "id": 7,
+      "sub": "OS",
+      "batch": "CSE-A",
+      "fac": "Dr. Kulkarni",
+      "type": "lecture",
+      "len": 1,
+      "d": 1,
+      "s": 1,
+      "room": "R102"
+    },
+    {
+      "id": 2,
+      "sub": "DSA",
+      "batch": "CSE-A",
+      "fac": "Dr. Rao",
+      "type": "lecture",
+      "len": 1,
+      "d": 4,
+      "s": 1,
+      "room": "R102"
+    },
+    {
+      "id": 9,
+      "sub": "Maths",
+      "batch": "CSE-A",
+      "fac": "Prof. Nair",
+      "type": "lecture",
+      "len": 1,
+      "d": 0,
+      "s": 2,
+      "room": "R102"
+    },
+    {
+      "id": 36,
+      "sub": "Python",
+      "batch": "AIML-A",
+      "fac": "Dr. Desai",
+      "type": "lecture",
+      "len": 1,
+      "d": 1,
+      "s": 4,
+      "room": "R101"
+    },
+    {
+      "id": 29,
+      "sub": "AI",
+      "batch": "AIML-A",
+      "fac": "Dr. Desai",
+      "type": "lecture",
+      "len": 1,
+      "d": 1,
+      "s": 0,
+      "room": "R101"
+    },
+    {
+      "id": 16,
+      "sub": "DBMS",
+      "batch": "CSE-B",
+      "fac": "Prof. Iyer",
+      "type": "lecture",
+      "len": 1,
+      "d": 3,
+      "s": 5,
+      "room": "R101"
+    },
+    {
+      "id": 33,
+      "sub": "Maths",
+      "batch": "AIML-A",
+      "fac": "Prof. Nair",
+      "type": "lecture",
+      "len": 1,
+      "d": 3,
+      "s": 2,
+      "room": "R103"
+    },
+    {
+      "id": 0,
+      "sub": "DSA",
+      "batch": "CSE-A",
+      "fac": "Dr. Rao",
+      "type": "lecture",
+      "len": 1,
+      "d": 2,
+      "s": 5,
+      "room": "R102"
+    },
+    {
+      "id": 34,
+      "sub": "Maths",
+      "batch": "AIML-A",
+      "fac": "Prof. Nair",
+      "type": "lecture",
+      "len": 1,
+      "d": 1,
+      "s": 2,
+      "room": "R103"
+    },
+    {
+      "id": 32,
+      "sub": "Maths",
+      "batch": "AIML-A",
+      "fac": "Prof. Nair",
+      "type": "lecture",
+      "len": 1,
+      "d": 0,
+      "s": 4,
+      "room": "R101"
+    },
+    {
+      "id": 22,
+      "sub": "Maths",
+      "batch": "CSE-B",
+      "fac": "Prof. Nair",
+      "type": "lecture",
+      "len": 1,
+      "d": 1,
+      "s": 5,
+      "room": "R101"
+    },
+    {
+      "id": 19,
+      "sub": "OS",
+      "batch": "CSE-B",
+      "fac": "Dr. Kulkarni",
+      "type": "lecture",
+      "len": 1,
+      "d": 4,
+      "s": 1,
+      "room": "R101"
+    },
+    {
+      "id": 27,
+      "sub": "ML",
+      "batch": "AIML-A",
+      "fac": "Dr. Patil",
+      "type": "lecture",
+      "len": 1,
+      "d": 1,
+      "s": 5,
+      "room": "R103"
+    },
+    {
+      "id": 24,
+      "sub": "Maths",
+      "batch": "CSE-B",
+      "fac": "Prof. Nair",
+      "type": "lecture",
+      "len": 1,
+      "d": 3,
+      "s": 3,
+      "room": "R101"
+    },
+    {
+      "id": 26,
+      "sub": "ML",
+      "batch": "AIML-A",
+      "fac": "Dr. Patil",
+      "type": "lecture",
+      "len": 1,
+      "d": 2,
+      "s": 2,
+      "room": "R103"
+    },
+    {
+      "id": 13,
+      "sub": "DSA",
+      "batch": "CSE-B",
+      "fac": "Dr. Rao",
+      "type": "lecture",
+      "len": 1,
+      "d": 4,
+      "s": 0,
+      "room": "R102"
+    },
+    {
+      "id": 18,
+      "sub": "DBMS",
+      "batch": "CSE-B",
+      "fac": "Prof. Iyer",
+      "type": "lecture",
+      "len": 1,
+      "d": 1,
+      "s": 1,
+      "room": "R101"
+    },
+    {
+      "id": 37,
+      "sub": "Python",
+      "batch": "AIML-A",
+      "fac": "Dr. Desai",
+      "type": "lecture",
+      "len": 1,
+      "d": 4,
+      "s": 2,
+      "room": "R102"
+    },
+    {
+      "id": 10,
+      "sub": "Maths",
+      "batch": "CSE-A",
+      "fac": "Prof. Nair",
+      "type": "lecture",
+      "len": 1,
+      "d": 2,
+      "s": 3,
+      "room": "R102"
+    },
+    {
+      "id": 14,
+      "sub": "DSA",
+      "batch": "CSE-B",
+      "fac": "Dr. Rao",
+      "type": "lecture",
+      "len": 1,
+      "d": 2,
+      "s": 1,
+      "room": "R101"
+    },
+    {
+      "id": 8,
+      "sub": "OS",
+      "batch": "CSE-A",
+      "fac": "Dr. Kulkarni",
+      "type": "lecture",
+      "len": 1,
+      "d": 0,
+      "s": 3,
+      "room": "R102"
+    }
+  ]
+}
