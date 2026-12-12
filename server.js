@@ -9,7 +9,7 @@ const path = require('path');
 
 const app = express();
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '2mb' }));
 app.use(express.text({ type: ['text/csv', 'text/plain'], limit: '1mb' }));
 app.use(express.static(path.join(__dirname, 'public'))); // optional: put index.html in /public
 
@@ -149,6 +149,16 @@ const isDay = d => Number.isInteger(d) && d >= 0 && d < 5;
 /* --------------------------------- routes -------------------------------- */
 app.get('/api/health', (_, res) => res.json({ ok: true }));
 app.get('/api/state', (_, res) => res.json({ ...st, days: DAYS, times: TIMES }));
+
+// The website saves its whole state here after every change.
+app.put('/api/state', (req, res) => {
+  const b = req.body;
+  const lists = ['subs', 'rooms', 'fac', 'blk', 'tt'];
+  if (!b || !lists.every(k => Array.isArray(b[k])) || typeof b.str !== 'object' || b.str === null) return fail(res, 'Invalid state');
+  st = { subs: b.subs, rooms: b.rooms, str: b.str, fac: b.fac, blk: b.blk, tt: b.tt };
+  save();
+  res.json({ ok: true });
+});
 
 app.get('/api/stats', (_, res) => {
   const used = st.tt.reduce((a, o) => a + o.len, 0);
